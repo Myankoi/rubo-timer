@@ -1,26 +1,38 @@
-package com.yan.rubotimer
+package com.yan.rubotimer.ui
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.yan.rubotimer.ui.theme.RuboTimerTheme
+import androidx.navigation.compose.rememberNavController
+import com.yan.rubotimer.ui.components.AppBottomBar
+import com.yan.rubotimer.ui.components.AppTopBar
+import com.yan.rubotimer.ui.screen.navigation.AppNavGraph
+import com.yan.rubotimer.ui.screen.navigation.Screen
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContent {
-            RuboTimerTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+            val navController = rememberNavController()
+            val currentRoute = navController.currentBackStackEntryFlow.collectAsState(null).value?.destination?.route
 
+            Scaffold(
+                topBar = { AppTopBar(title = when (currentRoute) {
+                    Screen.Timer.route -> "Rubo Timer"
+                    Screen.Stats.route -> "Stats Summary"
+                    Screen.Settings.route -> "Settings"
+                    else -> ""
+                }) },
+                bottomBar = { AppBottomBar(navController) }
+            ) { innerPadding ->
+                Surface(modifier = Modifier.padding(innerPadding)) {
+                    AppNavGraph(navController)
                 }
             }
         }

@@ -1,4 +1,7 @@
 package com.yan.rubotimer
 
-class RuboTimerApp {
-}
+import android.app.Application
+import dagger.hilt.android.HiltAndroidApp
+
+@HiltAndroidApp
+class RuboTimerApp: Application()
